@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments (anywhere, including src/venv)
+venv/
+.venv/
+env/
+
+# Node / web dashboard
+node_modules/
+frontend/dist/
+
+# Run outputs (logs, videos, screenshots, uploads) - anywhere in the project
+**/outputs/
+
+# Model weights (yolo11n.pt is downloaded automatically by Ultralytics on first run)
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Fine-tuning downloads and training results (several GB!)
+finetune/_cache/
+finetune/dataset/
+finetune/runs/
+runs/
+
+# Datasets
+datasets/*
+!datasets/.gitkeep
+*.cache
+
+# Big media / archives
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.zip
+*.rar
+*.7z
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

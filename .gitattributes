@@ -1,0 +1,7 @@
+# Normalise text line endings, never touch binary files
+* text=auto
+*.pt   binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.ico  binary

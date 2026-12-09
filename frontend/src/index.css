@@ -1,0 +1,26 @@
+@import "@fontsource-variable/schibsted-grotesk";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { @apply bg-ink text-fg font-sans antialiased; font-variant-numeric: tabular-nums; }
+
+* { scrollbar-width: thin; scrollbar-color: #2c323b transparent; }
+:focus-visible { outline: 2px solid #7cc4ff; outline-offset: 2px; }
+
+@layer components {
+  .card { @apply rounded-lg border border-line bg-panel; }
+  .card-title { @apply text-sm font-medium text-fg; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-raised px-3 py-2 text-sm text-fg
+    transition-colors hover:border-[#38404b] hover:bg-[#20252d] disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-primary { @apply border-signal/40 bg-signal/15 text-signal hover:border-signal/70 hover:bg-signal/25; }
+  .btn-danger { @apply border-alert/40 bg-alert/10 text-alert hover:border-alert/70 hover:bg-alert/20; }
+  .btn-on { @apply border-signal/60 bg-signal/20 text-signal; }
+  .field { @apply w-full rounded-md border border-line bg-raised px-3 py-2 text-sm text-fg placeholder:text-dim
+    focus:border-signal/60 focus:outline-none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

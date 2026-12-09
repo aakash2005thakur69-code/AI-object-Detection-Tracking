@@ -1,0 +1,169 @@
+# ============================================================
+# AI Object Detection and Multi-Object Tracking System
+# Configuration File
+# ============================================================
+
+# ------------------------------------------------------------
+# PROJECT INFORMATION
+# ------------------------------------------------------------
+project:
+  name: "AI Object Detection and Tracking"
+  version: "1.0.0"
+  author: "Aakash Thakur"
+  description: "Real-Time Object Detection and Tracking using YOLO11n + ByteTrack"
+
+# ------------------------------------------------------------
+# MODEL CONFIGURATION
+# ------------------------------------------------------------
+model:
+  name: "YOLO11 Nano"
+  weights: "yolo11n.pt"
+  device: "auto"          # auto | cuda | cpu
+  image_size: 640
+  half_precision: true
+  verbose: false
+
+# ------------------------------------------------------------
+# DETECTION SETTINGS
+# ------------------------------------------------------------
+detection:
+  confidence_threshold: 0.50
+  iou_threshold: 0.45
+  max_detections: 100
+  classes: []             # Empty = Detect all classes
+  agnostic_nms: false
+
+# ------------------------------------------------------------
+# TRACKING SETTINGS
+# ------------------------------------------------------------
+tracking:
+  enabled: true
+  tracker: "bytetrack.yaml"
+  persist: true
+
+# ------------------------------------------------------------
+# CAMERA SETTINGS
+# ------------------------------------------------------------
+camera:
+  source: 0               # Webcam index
+  width: 1280
+  height: 720
+  fps: 30
+  buffer_size: 1
+
+# ------------------------------------------------------------
+# VIDEO FILE SETTINGS
+# ------------------------------------------------------------
+video:
+  input_path: ""
+  output_path: "outputs/videos/output.mp4"
+
+# ------------------------------------------------------------
+# VISUALIZATION SETTINGS
+# ------------------------------------------------------------
+visualization:
+  show_window: true
+  window_name: "AI Object Detection & Tracking"
+
+  show_fps: true
+  show_confidence: true
+  show_class_name: true
+  show_tracking_id: true
+
+  line_thickness: 2
+  font_scale: 0.6
+
+# ------------------------------------------------------------
+# PERFORMANCE SETTINGS
+# ------------------------------------------------------------
+performance:
+  benchmark: true
+  use_gpu: true
+  stream_buffer: false
+  warmup_frames: 20
+
+# ------------------------------------------------------------
+# LOGGING
+# ------------------------------------------------------------
+logging:
+  level: "INFO"
+  save_logs: true
+  log_directory: "outputs/logs"
+
+# ------------------------------------------------------------
+# OUTPUT SETTINGS
+# ------------------------------------------------------------
+output:
+  save_video: false
+  save_frames: false
+  save_screenshots: false
+
+  output_directory: "outputs"
+  screenshot_directory: "outputs/screenshots"
+
+# ------------------------------------------------------------
+# DEBUG SETTINGS
+# ------------------------------------------------------------
+debug:
+  enabled: false
+  print_gpu_info: true
+  print_system_info: true
+
+# ------------------------------------------------------------
+# TARGET PERSON TRACKING (Feature 1)
+# ------------------------------------------------------------
+target_tracking:
+  person_class_name: "person"
+  # A target that stays undetected longer than this is auto-deselected.
+  lost_timeout_seconds: 5.0
+  # A click farther than this from the nearest person is ignored.
+  max_selection_distance_px: 250.0
+
+# ------------------------------------------------------------
+# MOTION TRAILS (Feature 2)
+# ------------------------------------------------------------
+motion_trails:
+  enabled: true
+  trail_length: 30          # points kept per track
+  stale_after_seconds: 2.0  # drop a trail if its track hasn't updated in this long
+
+# ------------------------------------------------------------
+# ENTRY / EXIT COUNTER (Feature 3)
+# ------------------------------------------------------------
+entry_exit:
+  enabled: false            # set true, or press 'L' at runtime to define a line
+  classes: ["person"]
+  line: null                # {point1: [x, y], point2: [x, y]}
+
+# ------------------------------------------------------------
+# RESTRICTED ZONE DETECTION (Feature 4 + editor, Feature 5)
+# ------------------------------------------------------------
+restricted_zones:
+  enabled: true
+  classes: ["person"]
+  storage_path: "configs/zones.json"
+  load_on_start: true
+
+# ------------------------------------------------------------
+# OBJECT HISTORY (Feature 6)
+# ------------------------------------------------------------
+history:
+  enabled: true
+  max_points_per_track: 600
+  retention_seconds: 120.0
+
+# ------------------------------------------------------------
+# EVENT LOGGER (Feature 7)
+# ------------------------------------------------------------
+events:
+  enabled: true
+  persist_to_file: false
+  output_path: "outputs/logs/events.jsonl"
+
+# ------------------------------------------------------------
+# MOUSE INTERACTION
+# ------------------------------------------------------------
+mouse:
+  # Interaction mode active when the window opens: target_select,
+  # line_edit, or zone_edit. Runtime keys ('l' / 'z') switch modes.
+  default_mode: "target_select"

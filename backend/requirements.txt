@@ -1,0 +1,5 @@
+# Web backend only. The detection stack (torch, ultralytics, opencv, ...) stays in ../requirements.txt
+# and is intentionally NOT repeated here so nothing gets upgraded by accident.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
